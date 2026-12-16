@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitTrack - a simple personal fitness tracking dashboard">
+  <title>FitTrack | Fitness Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>fittrack<span class="brand-dot">.</span></span></a>
+      <p class="nav-label">MENU</p>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#activity"><span>↗</span> Activity</a>
+        <a class="nav-link" href="#goals"><span>◎</span> Goals</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <div class="mini-icon">✦</div>
+          <strong>Small steps.<br>Big results.</strong>
+          <p>Stay consistent and keep moving.</p>
+        </div>
+        <div class="profile"><div class="avatar">Y</div><div><strong>Your Profile</strong><small>Personal dashboard</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel">YOUR FITNESS SPACE</p><h1>Good work starts <span>today.</span></h1></div>
+        <div class="top-actions"><span class="live-dot"></span><span>Personal tracker</span></div>
+      </header>
+
+      <section class="welcome-panel">
+        <div><p class="eyebrow light">YOUR DAILY SNAPSHOT</p><h2>Make today count.</h2><p>Track your movement, build healthy habits, and celebrate every win.</p></div>
+        <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-person">↗</div><span class="art-star">✦</span></div>
+      </section>
+
+      <section class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Today's overview</h2></div><span class="date-chip" id="dateChip"></span></section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Steps</span><span class="stat-icon mint">↗</span></div><strong id="stepsValue">0</strong><div class="progress-track"><div class="progress-fill mint-fill" id="stepsBar"></div></div><small><span id="stepsRemaining">10,000</span> steps to daily goal</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Calories burned</span><span class="stat-icon orange">ϟ</span></div><strong id="caloriesValue">0 <em>kcal</em></strong><div class="progress-track"><div class="progress-fill orange-fill" id="caloriesBar"></div></div><small>Daily target: 500 kcal</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Water intake</span><span class="stat-icon blue">◒</span></div><strong id="waterValue">0 <em>/ 8 glasses</em></strong><div class="progress-track"><div class="progress-fill blue-fill" id="waterBar"></div></div><small>Keep yourself hydrated</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Current weight</span><span class="stat-icon purple">⌁</span></div><strong id="weightValue">-- <em>kg</em></strong><div class="progress-track"><div class="progress-fill purple-fill" id="weightBar"></div></div><small id="weightHint">Add your latest weight below</small></article>
+      </section>
+
+      <section class="content-grid" id="activity">
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><p class="eyebrow">KEEP THE MOMENTUM</p><h2>Log today's activity</h2></div><span class="panel-symbol">✚</span></div>
+          <form id="activityForm" class="form-grid">
+            <label>Steps walked<input type="number" id="stepsInput" min="0" placeholder="e.g. 6500" required></label>
+            <label>Calories burned (kcal)<input type="number" id="caloriesInput" min="0" placeholder="e.g. 320" required></label>
+            <label>Water (glasses)<input type="number" id="waterInput" min="0" max="30" placeholder="e.g. 5" required></label>
+            <button class="primary-btn" type="submit">Save today's activity <span>→</span></button>
+          </form>
+          <p class="form-note" id="activityMessage" role="status">Your entries are saved in this browser.</p>
+        </article>
+        <article class="panel weight-panel" id="goals">
+          <div class="panel-heading"><div><p class="eyebrow">PROGRESS OVER TIME</p><h2>Weight tracker</h2></div><span class="panel-symbol purple-text">⌁</span></div>
+          <form id="weightForm" class="weight-form"><label>Weight (kg)<input type="number" id="weightInput" min="1" max="500" step="0.1" placeholder="e.g. 82.5" required></label><button class="primary-btn" type="submit">Add weight <span>+</span></button></form>
+          <div class="weight-history" id="weightHistory"><p class="empty-state">Your weight entries will appear here.</p></div>
+        </article>
+      </section>
+      <footer>FITTRACK <span>•</span> Built to help you stay consistent. <span class="footer-right">Your data stays in this browser.</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
